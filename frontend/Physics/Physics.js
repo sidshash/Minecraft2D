@@ -70,11 +70,11 @@ export class Physics{
         // Resolve smallest axis
         if (overlapX < overlapY) {
             const direction = centerA_X < centerB_X ? -1 : 1;
-            a.mPosition.mX += direction * overlapX;
+            a.mPosition.mX += direction * overlapX * 1.01;
             normal = new Vector(direction, 0);
         } else {
             const direction = centerA_Y < centerB_Y ? -1 : 1;
-            a.mPosition.mY += direction * overlapY;
+            a.mPosition.mY += direction * overlapY * 1.01;
             normal = new Vector(0, direction);
         }
         let b = tile;

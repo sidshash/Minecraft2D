@@ -36,6 +36,7 @@ class Application{
 
         this.mWindow.Update();
         this.mPhysics.Update(this.mWorld.mPlayer, dt);
+        this.mWorld.mPlayer.Update();
         this.mRenderer.Render(this.mEntities);
         this.lastTime = now;
         requestAnimationFrame(this.Run)

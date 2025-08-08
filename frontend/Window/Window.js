@@ -10,6 +10,7 @@ export class Window{
         this.mWorld = ServiceLocator.Get("World");
         ServiceLocator.Register("Window", this);
         this.mMousePosition = new Vector();
+        this.mKeys = {};
     }
     Init(){
         this.SetHandler();
@@ -23,6 +24,7 @@ export class Window{
     OnKeyDown = e => {
         let key = e.keyCode;
         console.log(key)
+        let keys = this.mKeys;
         switch(key){
             case 32:
                 keys.SPC = true;
@@ -41,7 +43,7 @@ export class Window{
 
     OnKeyUp = e => {
   let key = e.keyCode;
-        console.log(key)
+        let keys = this.mKeys;
         switch(key){
             case 32:
                 keys.SPC = false;
@@ -63,19 +65,7 @@ export class Window{
         this.mMousePosition.mY = e.clientY;
     }
     Update(){
-        let player = this.mWorld.mPlayer;
-        if (keys.SPC) {
-            player.AddForce(new Vector(0, -1).smult(1000));
-        }
-        if (keys.A) {
-            player.AddForce(new Vector(-1, 0).smult(player.mForceMultiplier));
-        }
-        if (keys.S) {
-            player.AddForce(new Vector(0, 1).smult(player.mForceMultiplier));
-        }
-        if (keys.D) {
-            player.AddForce(new Vector(1, 0).smult(player.mForceMultiplier));
-        }
+
 
     }
 }

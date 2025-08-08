@@ -12,6 +12,8 @@ export class Player{
         this.mForceMultiplier = 200;
         this.mColor = 'blue';
         this.mMousePosition = ServiceLocator.Get("Window").mMousePosition;
+        this.mKeys = ServiceLocator.Get("Window").mKeys;
+        this.mLastJump = performance.now();
     }
     Draw(ctx){
         // console.log(this.mMousePosition)
@@ -27,6 +29,26 @@ export class Player{
         ctx.stroke();
         ctx.closePath();
         ctx.restore();
+    }
+    Update(){
+        let keys = this.mKeys;
+        if (keys.SPC) {
+            let current = performance.now();
+            if(current - this.mLastJump > 500){
+                console.log("Jumps")
+            this.AddForce(new Vector(0, -1).smult(22000));
+            this.mLastJump = current;
+            }
+        }
+        if (keys.A) {
+            this.AddForce(new Vector(-1, 0).smult(this.mForceMultiplier));
+        }
+        if (keys.S) {
+            this.AddForce(new Vector(0, 1).smult(this.mForceMultiplier));
+        }
+        if (keys.D) {
+            this.AddForce(new Vector(1, 0).smult(this.mForceMultiplier));
+        }
     }
     AddForce(force){
         this.mForces.push(force);
